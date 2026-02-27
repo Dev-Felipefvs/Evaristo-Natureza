@@ -1,0 +1,8 @@
+{
+  "name": "Evaristo em Defesa da Natureza",
+  "description": "Site institucional para a ONG Evaristo em Defesa da Natureza, focado na preservação da Praia do Gunga, Lagoa de Roteiro e Barra de São Miguel.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
