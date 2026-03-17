@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaristo em Defesa da Natureza</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        }
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.5s ease-in-out forwards',
+                        'scroll': 'scroll 40s linear infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scroll: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-zinc-900 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header id="main-header" class="fixed top-0 w-full z-50 transition-all duration-300 bg-black/30 backdrop-blur-md border-b border-white/10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <!-- Substitua o src abaixo pelo caminho da sua imagem de logo -->
+                    <img src="https://placehold.co/100x100/10b981/ffffff?text=LOGO" alt="Logo Evaristo" class="h-12 w-12 md:h-14 md:w-14 rounded-full object-cover shadow-md hover:scale-105 transition-transform">
+                </div>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex lg:space-x-8" id="desktop-nav">
+                    <!-- Nav items injected by JS -->
+                </div>
+
+                <!-- Desktop CTA -->
+                <button onclick="navigateTo('help')" class="hidden lg:block bg-emerald-600 text-white px-5 py-2.5 rounded-full text-sm font-bold hover:bg-emerald-900 transition-all shadow-lg hover:shadow-xl active:scale-95 whitespace-nowrap">
+                    DOAR AGORA
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex lg:hidden">
+                    <button id="mobile-menu-btn" class="text-white hover:text-emerald-400 focus:outline-none p-2 transition-colors" aria-label="Abrir menu">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t shadow-lg absolute w-full left-0 z-40 bg-zinc-900/95 backdrop-blur-xl border-zinc-800">
+            <div class="px-4 pt-2 pb-6 space-y-2" id="mobile-nav-items">
+                <!-- Mobile items injected by JS -->
+            </div>
+            <div class="px-4 pb-6">
+                <button onclick="navigateTo('help')" class="w-full bg-emerald-600 text-white px-5 py-4 rounded-xl text-base font-bold hover:bg-emerald-900 transition-all shadow-lg active:scale-95">
+                    DOAR AGORA
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- HOME PAGE -->
+        <div id="page-home" class="page-section">
+            
+            <!-- Hero Carousel -->
+            <section class="relative h-[85vh] md:h-[70vh] flex items-center overflow-hidden bg-black" data-header-style="transparent">
+                <div id="hero-slides">
+                    <!-- Slides injected by JS -->
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="absolute bottom-4 md:bottom-10 left-0 right-0 z-30 pointer-events-none">
+                    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between pointer-events-auto">
+                        <div class="flex space-x-2 md:space-x-3" id="hero-dots">
+                            <!-- Dots injected by JS -->
+                        </div>
+                        <div class="flex space-x-3 md:space-x-4">
+                            <button id="hero-pause-btn" class="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/30 flex items-center justify-center hover:bg-white/20 transition-all group backdrop-blur-sm cursor-pointer">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 md:h-6 md:w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                            </button>
+                            <button id="hero-prev-btn" class="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/30 flex items-center justify-center hover:bg-white/20 transition-all group backdrop-blur-sm cursor-pointer">
+                                <span class="text-white text-lg md:text-xl group-hover:-translate-x-1 transition-transform">←</span>
+                            </button>
+                            <button id="hero-next-btn" class="w-10 h-10 md:w-14 md:h-14 rounded-full border border-white/30 flex items-center justify-center hover:bg-white/20 transition-all group backdrop-blur-sm cursor-pointer">
+                                <span class="text-white text-lg md:text-xl group-hover:translate-x-1 transition-transform">→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Tip Section -->
+            <div id="ai-tip-section" class="bg-emerald-50 py-6 border-y border-emerald-100" data-header-style="white">
+                <div class="max-w-7xl mx-auto px-4 flex items-center justify-center space-x-3 italic text-emerald-800">
+                    <span class="text-2xl">💚</span>
+                    <p id="ai-tip-text" class="text-center font-medium transition-opacity duration-500">Carregando dica...</p>
+                </div>
+            </div>
+
+            <!-- Quem Somos Section -->
+            <section class="py-24 bg-white overflow-hidden reveal" data-header-style="white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12">
+                    <div class="flex flex-col md:flex-row gap-16 items-center">
+                        <div class="md:w-1/2">
+                            <h2 class="text-4xl font-bold mb-8 text-emerald-600">Quem Somos</h2>
+                            <p class="text-xl text-zinc-800 leading-relaxed mb-6 font-semibold">
+                                Dedicados à preservação da Praia do Gunga, Lagoa do Roteiro e Barra de São Miguel.
+                            </p>
+                            <p class="text-lg text-zinc-600 leading-relaxed mb-6">
+                                A ONG <strong>Evaristo em Defesa da Natureza</strong> nasceu da necessidade urgente de proteger um dos ecossistemas mais vibrantes e sensíveis do litoral sul de Alagoas.
+                            </p>
+                            
+                            <!-- Expandable Text -->
+                            <div id="about-expandable" class="transition-all duration-700 ease-in-out overflow-hidden max-h-0 opacity-0">
+                                <p class="text-lg text-zinc-600 leading-relaxed mb-6">
+                                    Fundada pela união de pescadores locais e cientistas ambientais, nossa organização carrega o nome de <strong>Seu Evaristo</strong>, um líder comunitário que dedicou 50 anos à proteção das falésias. Hoje, honramos seu legado implementando tecnologias de monitoramento e programas de educação que já impactaram mais de 5.000 estudantes.
+                                </p>
+                                <p class="text-lg text-zinc-600 leading-relaxed">
+                                    Nossa equipe atua diariamente no campo, garantindo que o desenvolvimento turístico da região respeite os limites da natureza, preservando a biodiversidade única dos manguezais e recifes de coral.
+                                </p>
+                            </div>
+
+                            <button id="about-read-more-btn" class="text-emerald-700 font-bold hover:text-emerald-500 mb-8 flex items-center gap-2 transition-colors cursor-pointer group">
+                                <span>Leia Mais</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transform transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </button>
+
+                            <p class="text-lg text-zinc-600 leading-relaxed mb-8">
+                                Nosso trabalho é pautado na ciência, na educação e no engajamento comunitário, garantindo que as belezas naturais permaneçam intocadas para as próximas gerações.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-8">
+                                <button onclick="navigateTo('about')" class="bg-emerald-600 text-white px-8 py-3 rounded-full font-bold hover:scale-105 transition-all shadow-md">
+                                    Saiba Mais Sobre Nós
+                                </button>
+                                <button onclick="navigateTo('projects')" class="text-emerald-800 font-bold hover:text-emerald-600 transition-all flex items-center gap-2">
+                                    Ver Projetos <span class="text-xl">→</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="md:w-1/2 relative">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-all duration-500">
+                                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800" alt="Praia Preservada" class="w-full h-auto object-cover hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                                <div class="absolute bottom-6 left-6 text-white">
+                                    <p class="font-bold text-lg">Praia do Gunga</p>
+                                    <p class="text-sm opacity-90">Nosso santuário natural</p>
+                                </div>
+                            </div>
+                            <!-- Floating Stats Card -->
+                            <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs transform -rotate-2 hover:rotate-0 transition-all duration-300 hidden md:block">
+                                <div class="flex items-center gap-4 mb-2">
+                                    <div class="bg-emerald-100 p-3 rounded-full text-emerald-600">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <p class="text-3xl font-bold text-zinc-900">5.000+</p>
+                                        <p class="text-sm text-zinc-500 font-medium">Voluntários Ativos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Impact Section -->
+            <section class="py-24 bg-zinc-900 relative overflow-hidden" data-header-style="transparent">
+                <div class="absolute inset-0 opacity-30">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=1920" alt="Background Texture" class="w-full h-full object-cover">
+                </div>
+                <div class="relative z-10 max-w-7xl mx-auto px-4 w-full flex flex-col items-center justify-center h-full py-10 md:py-0">
+                    
+                    <!-- Title -->
+                    <div class="text-center mb-10 md:mb-12 md:mt-24 lg:mt-0 transform transition-all duration-700">
+                       <h2 class="text-4xl md:text-6xl font-black text-white font-montserrat mb-4 drop-shadow-lg leading-tight">
+                          Onde existir vida, levaremos proteção
+                       </h2>
+                       <p class="text-lg md:text-xl text-gray-200 drop-shadow-md">
+                          Resultados reais de quem luta pela natureza
+                       </p>
+                    </div>
+        
+                    <div class="flex flex-wrap justify-center content-center gap-6 md:gap-6 w-full px-4 md:px-0" id="impact-cards-container">
+                       <!-- Cards injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partners Section -->
+            <section class="py-16 bg-white overflow-hidden" data-header-style="white">
+                <div class="max-w-7xl mx-auto px-4 text-center mb-12">
+                    <h2 class="text-3xl font-bold text-zinc-900 mb-4">Quem Apoia</h2>
+                    <p class="text-zinc-500">Junte-se às empresas que fazem a diferença</p>
+                </div>
+                <div class="relative w-full overflow-hidden group">
+                    <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10"></div>
+                    <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10"></div>
+                    
+                    <div class="flex w-max animate-scroll gap-12 items-center" id="partners-track">
+                        <!-- Partners injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Donation Campaign Section (New based on image) -->
+            <section class="py-20 md:py-24 bg-white reveal" data-header-style="white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-4xl font-bold text-zinc-900 mb-4">Doe e ajude a proteger o paraíso</h2>
+                        <p class="text-lg text-zinc-500 max-w-2xl mx-auto font-medium">
+                            Cada contribuição fortalece a preservação da biodiversidade no litoral sul de Alagoas.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="relative rounded-[2.5rem] overflow-hidden aspect-[3/5] md:aspect-[3/4] group shadow-2xl">
+                            <img src="https://guiaviajarmelhor.com.br/wp-content/uploads/2015/06/Praia-do-Gunga-Falesias-Alagoas.jpg" alt="PROTEJA UMA FALÉSIA" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                            <div class="absolute inset-0 donation-card-overlay p-8 flex flex-col justify-end text-white">
+                                <h3 class="text-2xl font-black mb-1">PROTEJA UMA FALÉSIA</h3>
+                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80 mb-3">CONTRIBUA COM MENOS DE</p>
+                                <div class="flex items-baseline gap-1 mb-4">
+                                    <span class="text-5xl font-black">R$ 2</span>
+                                    <span class="text-xl font-bold opacity-80">/dia</span>
+                                </div>
+                                <p class="text-sm leading-snug mb-8 opacity-90 font-medium">
+                                    Com apenas R$ 60 por mês, você financia o monitoramento de 1km de falésias contra a erosão e o descarte de lixo.
+                                </p>
+                                <button onclick="navigateTo('help')" class="w-full py-4 rounded-xl font-black text-white bg-[#5D5FEF] hover:brightness-110 transition-all active:scale-95 shadow-lg tracking-widest text-sm">
+                                    DOE AGORA
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="relative rounded-[2.5rem] overflow-hidden aspect-[3/5] md:aspect-[3/4] group shadow-2xl">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/f0/Semporna_Sabah_Mangroves-between-Kg-Bubul-and-Kg-Air-Sri-Jaya-01.jpg" alt="RECUPERE O MANGUE" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                            <div class="absolute inset-0 donation-card-overlay p-8 flex flex-col justify-end text-white">
+                                <h3 class="text-2xl font-black mb-1">RECUPERE O MANGUE</h3>
+                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80 mb-3">CONTRIBUA COM MENOS DE</p>
+                                <div class="flex items-baseline gap-1 mb-4">
+                                    <span class="text-5xl font-black">R$ 4</span>
+                                    <span class="text-xl font-bold opacity-80">/dia</span>
+                                </div>
+                                <p class="text-sm leading-snug mb-8 opacity-90 font-medium">
+                                    Com apenas R$ 120 por mês, você garante o plantio e cuidado de 20 mudas nativas nos berçários da Lagoa do Roteiro.
+                                </p>
+                                <button onclick="navigateTo('help')" class="w-full py-4 rounded-xl font-black text-white bg-[#F2994A] hover:brightness-110 transition-all active:scale-95 shadow-lg tracking-widest text-sm">
+                                    DOE AGORA
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="relative rounded-[2.5rem] overflow-hidden aspect-[3/5] md:aspect-[3/4] group shadow-2xl md:col-span-2 md:w-[calc(50%-1rem)] md:mx-auto lg:col-span-1 lg:w-auto lg:mx-0">
+                            <img src="https://blog-leiturinha-novo.s3.us-east-1.amazonaws.com/production/uploads/2022/03/iStock-671254628-1.jpg" alt="EDUQUE UMA CRIANÇA" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                            <div class="absolute inset-0 donation-card-overlay p-8 flex flex-col justify-end text-white">
+                                <h3 class="text-2xl font-black mb-1">EDUQUE UMA CRIANÇA</h3>
+                                <p class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80 mb-3">CONTRIBUA COM MENOS DE</p>
+                                <div class="flex items-baseline gap-1 mb-4">
+                                    <span class="text-5xl font-black">R$ 6</span>
+                                    <span class="text-xl font-bold opacity-80">/dia</span>
+                                </div>
+                                <p class="text-sm leading-snug mb-8 opacity-90 font-medium">
+                                    Com apenas R$ 180 por mês, você viabiliza o material didático e transporte para oficinas de educação ambiental em escolas locais.
+                                </p>
+                                <button onclick="navigateTo('help')" class="w-full py-4 rounded-xl font-black text-white bg-[#EB5757] hover:brightness-110 transition-all active:scale-95 shadow-lg tracking-widest text-sm">
+                                    DOE AGORA
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PLACEHOLDER PAGES -->
+        <div id="page-about" class="page-section hidden bg-white">
+            <!-- Hero Section -->
+            <div class="relative h-[500px] w-full overflow-hidden">
+                <div class="absolute inset-0">
+                    <img 
+                        src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&q=80&w=1920" 
+                        alt="Criança na natureza" 
+                        class="w-full h-full object-cover"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+                </div>
+                
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                    <div class="max-w-3xl pt-20">
+                        <h1 class="text-4xl md:text-6xl font-black text-white leading-tight font-montserrat drop-shadow-lg">
+                            Protegendo a vida das<br />
+                            <span class="bg-emerald-600 px-4 py-1 inline-block mt-2 transform -rotate-1 shadow-lg">praias</span><br />
+                            dos ecossistemas costeiros
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Section: Missão e Visão -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+                <div class="flex flex-col lg:flex-row gap-16 mb-20">
+                    <div class="lg:w-1/3">
+                        <h2 class="text-4xl font-black text-zinc-900 leading-tight">
+                            ONG Evaristo:<br />
+                            o que fazemos?
+                        </h2>
+                    </div>
+                    <div class="lg:w-2/3">
+                        <p class="text-lg text-zinc-500 leading-relaxed font-medium">
+                            Somos um ecossistema de preservação ambiental que atua com a força de voluntários, cientistas e comunidade local. Unidos na missão de proteger a Praia do Gunga, Lagoa do Roteiro e Barra de São Miguel, transformando a consciência ambiental em ação prática e mensurável para superar a degradação ambiental.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cards Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Visão Card -->
+                    <div class="bg-sky-700 rounded-[2rem] p-12 text-white shadow-xl hover:-translate-y-1 transition-transform duration-300">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3 border-2 border-white/30 rounded-full bg-white/10">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-3xl font-bold font-montserrat">Visão</h3>
+                        </div>
+                        <p class="text-sky-50 leading-relaxed font-medium text-lg">
+                            Transformar a relação entre turismo e natureza, garantindo que as belezas naturais de Alagoas sejam um patrimônio eterno, onde o desenvolvimento econômico caminha de mãos dadas com a conservação antes que seja tarde demais.
+                        </p>
+                    </div>
+
+                    <!-- Missão Card -->
+                    <div class="bg-emerald-800 bg-gradient-to-br from-emerald-800 to-emerald-600 rounded-[2rem] p-12 text-white shadow-xl hover:-translate-y-1 transition-transform duration-300">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="p-3 border-2 border-white/30 rounded-full bg-white/10">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-3xl font-bold font-montserrat">Missão</h3>
+                        </div>
+                        <p class="text-emerald-50 leading-relaxed font-medium text-lg">
+                            Desenvolver, em parceria com as comunidades, soluções inovadoras, sustentáveis e escaláveis para recuperar áreas degradadas, educar novas gerações e monitorar a saúde dos nossos ecossistemas costeiros de forma mensurável em uma geração.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nossa História Section (Simplified for static without complex scroll logic for now, or just vertical) -->
+            <section class="bg-zinc-50 border-t border-zinc-100 py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                         <span class="text-emerald-600 font-bold tracking-widest uppercase text-sm mb-2 block">Trajetória</span>
+                         <h2 class="text-4xl font-black text-zinc-900 font-montserrat">Nossa História</h2>
+                    </div>
+                    
+                    <div class="space-y-12">
+                        <!-- Slide 1 -->
+                        <div class="bg-white rounded-[2rem] p-8 md:p-12 shadow-xl border border-zinc-100 flex flex-col lg:flex-row gap-10 items-center">
+                            <div class="w-full lg:w-1/2 aspect-video rounded-2xl overflow-hidden shadow-lg relative">
+                                <img src="https://images.unsplash.com/photo-1552083375-1447ce886485?auto=format&fit=crop&q=80&w=800" alt="O Início" class="w-full h-full object-cover">
+                                <div class="absolute top-4 left-4 bg-emerald-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">O Início</div>
+                            </div>
+                            <div class="w-full lg:w-1/2">
+                                <h3 class="text-3xl font-bold text-zinc-800 mb-4 font-montserrat">O Legado de Seu Evaristo</h3>
+                                <p class="text-zinc-600 text-lg leading-relaxed font-medium">
+                                    A história da nossa organização se confunde com a vida de Seu Evaristo, um homem simples que entendeu antes de muitos que a natureza não é um recurso infinito, mas um parente que precisa de cuidado.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="bg-white rounded-[2rem] p-8 md:p-12 shadow-xl border border-zinc-100 flex flex-col lg:flex-row-reverse gap-10 items-center">
+                            <div class="w-full lg:w-1/2 aspect-video rounded-2xl overflow-hidden shadow-lg relative">
+                                <img src="https://images.unsplash.com/photo-1618477388954-7852f32655ec?auto=format&fit=crop&q=80&w=800" alt="Década de 90" class="w-full h-full object-cover">
+                                <div class="absolute top-4 left-4 bg-emerald-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">Década de 90</div>
+                            </div>
+                            <div class="w-full lg:w-1/2">
+                                <h3 class="text-3xl font-bold text-zinc-800 mb-4 font-montserrat">O Guardião Solitário</h3>
+                                <p class="text-zinc-600 text-lg leading-relaxed font-medium">
+                                    Durante décadas, ele percorreu as falésias da Praia do Gunga a pé, recolhendo lixo trazido pela maré e plantando mudas de coqueiro e vegetação nativa para segurar a terra. Chamavam-no de 'O Guardião'.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="bg-white rounded-[2rem] p-8 md:p-12 shadow-xl border border-zinc-100 flex flex-col lg:flex-row gap-10 items-center">
+                            <div class="w-full lg:w-1/2 aspect-video rounded-2xl overflow-hidden shadow-lg relative">
+                                <img src="https://images.unsplash.com/photo-1591824438708-ce405f36ba3d?auto=format&fit=crop&q=80&w=800" alt="2018" class="w-full h-full object-cover">
+                                <div class="absolute top-4 left-4 bg-emerald-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">2018</div>
+                            </div>
+                            <div class="w-full lg:w-1/2">
+                                <h3 class="text-3xl font-bold text-zinc-800 mb-4 font-montserrat">A União Faz a Força</h3>
+                                <p class="text-zinc-600 text-lg leading-relaxed font-medium">
+                                    Preocupados com o avanço do turismo desordenado e a erosão acelerada, um grupo de biólogos e moradores locais decidiu oficializar esse legado. Nascia assim a ONG, profissionalizando o monitoramento sem perder a alma comunitária.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Slide 4 -->
+                        <div class="bg-white rounded-[2rem] p-8 md:p-12 shadow-xl border border-zinc-100 flex flex-col lg:flex-row-reverse gap-10 items-center">
+                            <div class="w-full lg:w-1/2 aspect-video rounded-2xl overflow-hidden shadow-lg relative">
+                                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800" alt="Hoje" class="w-full h-full object-cover">
+                                <div class="absolute top-4 left-4 bg-emerald-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-lg">Hoje</div>
+                            </div>
+                            <div class="w-full lg:w-1/2">
+                                <h3 class="text-3xl font-bold text-zinc-800 mb-4 font-montserrat">Uma Rede de Proteção</h3>
+                                <p class="text-zinc-600 text-lg leading-relaxed font-medium">
+                                    De um trabalho solitário, nos tornamos uma rede de proteção que hoje abraça não só as falésias, mas também os manguezais da Lagoa do Roteiro e os recifes da Barra de São Miguel.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Impact Section -->
+            <div class="relative w-full">
+                <div class="relative h-[450px] w-full flex items-center justify-center overflow-hidden">
+                    <div class="absolute inset-0">
+                        <img 
+                            src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=1920" 
+                            alt="Impacto Social e Ambiental" 
+                            class="w-full h-full object-cover"
+                        />
+                        <div class="absolute inset-0 bg-black/80"></div>
+                    </div>
+                    
+                    <div class="relative z-10 text-center max-w-6xl px-4">
+                        <h2 class="text-3xl md:text-5xl lg:text-6xl font-black text-white leading-tight font-montserrat drop-shadow-2xl">
+                            Como estamos interrompendo<br />
+                            <span class="text-emerald-400">o ciclo de degradação ambiental?</span>
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="bg-white py-24">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-col md:flex-row gap-16 items-start">
+                            <div class="md:w-5/12">
+                                <h3 class="text-3xl md:text-4xl font-black text-zinc-900 leading-tight font-montserrat">
+                                    Tornando a conservação acessível a todos!
+                                </h3>
+                            </div>
+                            <div class="md:w-7/12 space-y-8 text-lg text-zinc-600 leading-relaxed font-medium">
+                                <p>
+                                    Por meio de programas e tecnologias sociais escaláveis e de alto impacto, capazes de gerar resultados de longo prazo como os projetos <strong>Sentinelas do Gunga, Eco-Roteiro Vivo e Recifes da Barra</strong>, temos alcançado milhares de pessoas e famílias todos os anos.
+                                </p>
+                                <p>
+                                    Nossas ações têm transformado a história de comunidades inteiras, por meio de uma revolução que impacta profundamente pilares como educação ambiental, geração de renda sustentável e proteção da biodiversidade local.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Parceiros Section (UPDATED) -->
+            <div class="py-24 bg-zinc-50 border-t border-zinc-200 overflow-hidden">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
+                    <span class="text-emerald-600 font-bold tracking-widest uppercase text-sm mb-2 block">Apoio</span>
+                    <h2 class="text-3xl md:text-4xl font-black text-zinc-900 font-montserrat mb-6">
+                        Nossos Parceiros
+                    </h2>
+                    
+                    <div class="bg-white rounded-[2rem] p-12 shadow-xl border border-zinc-100 max-w-4xl mx-auto">
+                        <div class="text-6xl mb-6">🤝</div>
+                        <h3 class="text-2xl font-bold text-zinc-800 mb-4">Seja nosso primeiro parceiro!</h3>
+                        <p class="text-zinc-600 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+                            Sua empresa pode ser pioneira nessa jornada de transformação. Junte-se a nós e conecte sua marca a um propósito real de preservação ambiental e impacto social.
+                        </p>
+                        <button 
+                            onclick="navigateTo('contact')"
+                            class="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-emerald-700 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
+                        >
+                            QUERO SER PARCEIRO
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="page-projects" class="page-section hidden py-32 text-center">
+            <h1 class="text-4xl font-bold mb-4">Projetos</h1>
+            <p class="text-zinc-600">Conteúdo da página Projetos.</p>
+            <button onclick="navigateTo('home')" class="mt-8 text-emerald-600 hover:underline">Voltar para Home</button>
+        </div>
+        <div id="page-help" class="page-section hidden bg-white pb-20">
+            <!-- Hero -->
+            <div class="relative h-[500px] w-full overflow-hidden mb-24">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&q=80&w=1920" alt="Voluntários trabalhando" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                    <div class="max-w-3xl pt-20">
+                        <h1 class="text-4xl md:text-6xl font-black text-white leading-tight font-montserrat drop-shadow-lg">
+                            Sua atitude transforma<br>
+                            <span class="bg-emerald-600 px-4 py-1 inline-block mt-2 transform -rotate-1 shadow-lg">o futuro da natureza</span><br>
+                            e das próximas gerações!
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 -mt-[30px]">
+                    <h1 class="text-4xl font-bold mb-6">Como Você Pode Fazer a Diferença</h1>
+                    <p class="text-xl text-zinc-600 max-w-3xl mx-auto">
+                        A proteção da natureza é um esforço coletivo. Existem diversas formas de você se juntar à nossa causa.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Donation -->
+                    <div class="bg-white border-2 border-zinc-100 p-8 rounded-[2.5rem] flex flex-col shadow-hover transition-all hover:-translate-y-2">
+                        <div class="text-4xl mb-6">💰</div>
+                        <h3 class="text-2xl font-bold mb-4">Doações</h3>
+                        <p class="text-zinc-600 mb-8 flex-grow text-sm leading-relaxed">
+                            Sua contribuição financeira financia equipamentos de monitoramento, mudas para reflorestamento e campanhas educativas.
+                        </p>
+                        <button class="bg-emerald-600 text-white w-full py-4 rounded-full font-bold hover:scale-105 transition-all text-sm">
+                            DOAR COM PIX
+                        </button>
+                    </div>
+
+                    <!-- Volunteer -->
+                    <div class="bg-white border-2 border-emerald-100 p-8 rounded-[2.5rem] flex flex-col shadow-xl shadow-emerald-900/5 relative overflow-hidden hover:-translate-y-2 transition-transform">
+                        <div class="absolute top-0 right-0 bg-emerald-100 px-4 py-1 text-xs font-bold text-emerald-800 rounded-bl-xl">POPULAR</div>
+                        <div class="text-4xl mb-6">🤝</div>
+                        <h3 class="text-2xl font-bold mb-4">Voluntariado</h3>
+                        <p class="text-zinc-600 mb-8 flex-grow text-sm leading-relaxed">
+                            Doe seu tempo e suas habilidades. Participamos de mutirões de limpeza, monitoramento e oficinas de educação ambiental.
+                        </p>
+                        <button onclick="navigateTo('contact')" class="bg-emerald-600 text-white w-full py-4 rounded-full font-bold hover:scale-105 transition-all text-sm">
+                            QUERO SER VOLUNTÁRIO
+                        </button>
+                    </div>
+
+                    <!-- Shop Mareme -->
+                    <div class="bg-white border-2 border-sky-100 p-8 rounded-[2.5rem] flex flex-col shadow-hover transition-all hover:-translate-y-2">
+                        <div class="text-4xl mb-6">🛍️</div>
+                        <h3 class="text-2xl font-bold mb-4">Loja MAREME</h3>
+                        <p class="text-zinc-600 mb-8 flex-grow text-sm leading-relaxed">
+                            Compre produtos sustentáveis com propósito. Parte do lucro de cada peça é revertido diretamente para nossas ações.
+                        </p>
+                        <button onclick="window.open('https://lojamareme.com.br', '_blank')" class="bg-sky-600 text-white w-full py-4 rounded-full font-bold hover:scale-105 transition-all text-sm">
+                            VISITAR A LOJA
+                        </button>
+                    </div>
+
+                    <!-- Partnerships -->
+                    <div class="bg-white border-2 border-zinc-100 p-8 rounded-[2.5rem] flex flex-col shadow-hover transition-all hover:-translate-y-2">
+                        <div class="text-4xl mb-6">🏢</div>
+                        <h3 class="text-2xl font-bold mb-4">Parcerias</h3>
+                        <p class="text-zinc-600 mb-8 flex-grow text-sm leading-relaxed">
+                            Para empresas que desejam exercer sua responsabilidade socioambiental através de projetos personalizados e patrocínios.
+                        </p>
+                        <button onclick="navigateTo('contact')" class="bg-zinc-900 text-white w-full py-4 rounded-full font-bold hover:scale-105 transition-all text-sm">
+                            SEJA UM PARCEIRO
+                        </button>
+                    </div>
+
+                    <!-- Other Donations (NEW) -->
+                    <div class="bg-white border-2 border-orange-100 p-8 rounded-[2.5rem] flex flex-col shadow-hover transition-all hover:-translate-y-2">
+                        <div class="text-4xl mb-6">🎁</div>
+                        <h3 class="text-2xl font-bold mb-4">Outros tipos de doações</h3>
+                        <p class="text-zinc-600 mb-8 flex-grow text-sm leading-relaxed">
+                            Aceitamos doações de terrenos, embarcações, espaços físicos, materiais usados, motores e outros itens que possam apoiar nossa causa.
+                        </p>
+                        <button onclick="navigateTo('contact')" class="bg-orange-600 text-white w-full py-4 rounded-full font-bold hover:scale-105 transition-all text-sm">
+                            FALAR COM A EQUIPE
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-24 bg-amber-50 rounded-[3rem] p-12 md:p-20 text-center mb-20">
+                    <h2 class="text-3xl font-bold mb-6 text-amber-900">Transparência é Nosso Compromisso</h2>
+                    <p class="text-amber-800 max-w-2xl mx-auto mb-6">
+                        Acreditamos que a confiança é a base de qualquer transformação. Estamos finalizando a estruturação dos nossos primeiros relatórios de impacto, que em breve estarão disponíveis aqui para consulta pública.
+                    </p>
+                    <p class="text-amber-800/80 text-sm font-medium uppercase tracking-wider">
+                        EM BREVE: RELATÓRIOS DETALHADOS DE AÇÕES E RECURSOS
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div id="page-shop" class="page-section hidden bg-zinc-50 pb-20">
+            <!-- Hero -->
+            <div class="relative h-[500px] w-full overflow-hidden mb-16">
+                <div class="absolute inset-0">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=1920" alt="Moda sustentável" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
+                </div>
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                    <div class="max-w-3xl pt-20">
+                        <h1 class="text-4xl md:text-6xl font-black text-white leading-tight font-montserrat drop-shadow-lg">
+                            Vista a causa e leve<br>
+                            <span class="bg-emerald-600 px-4 py-1 inline-block mt-2 transform -rotate-1 shadow-lg">a preservação</span><br>
+                            com você para todo lugar!
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Intro -->
+                <div class="text-center mb-16">
+                    <span class="text-emerald-600 font-bold tracking-widest uppercase text-sm mb-4 block">Parceria com a Loja MAREME</span>
+                    <h1 class="text-4xl md:text-5xl font-black text-zinc-900 mb-6 font-montserrat">A Mareme nasceu do mesmo propósito.</h1>
+                    <div class="w-24 h-1 bg-emerald-500 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Marquee Section -->
+                <div class="mb-24">
+                   <div class="text-center mb-10">
+                      <h3 class="text-2xl font-bold text-emerald-900 flex items-center justify-center gap-2">
+                        Veja como sua compra ajuda a ONG
+                      </h3>
+                   </div>
+                   
+                   <div class="relative w-full overflow-hidden py-4 group space-y-3 md:space-y-8">
+                      <div class="absolute left-0 top-0 bottom-0 w-10 md:w-20 bg-gradient-to-r from-zinc-50 to-transparent z-10"></div>
+                      <div class="absolute right-0 top-0 bottom-0 w-10 md:w-20 bg-gradient-to-l from-zinc-50 to-transparent z-10"></div>
+
+                      <!-- Row 1 -->
+                      <div class="flex gap-3 md:gap-6 animate-scroll-left w-max" id="shop-marquee-row-1"></div>
+
+                      <!-- Row 2 -->
+                      <div class="flex gap-3 md:gap-6 animate-scroll-right w-max" id="shop-marquee-row-2"></div>
+
+                      <!-- Row 3 -->
+                      <div class="flex gap-3 md:gap-6 animate-scroll-left w-max" id="shop-marquee-row-3"></div>
+
+                      <!-- Row 4 -->
+                      <div class="flex gap-3 md:gap-6 animate-scroll-right w-max" id="shop-marquee-row-4"></div>
+                   </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="text-center max-w-4xl mx-auto mb-24">
+                    <div class="relative inline-block py-4 px-8 mb-12">
+                        <span class="absolute top-0 left-0 text-6xl text-emerald-200 opacity-50 transform -translate-x-1/2 -translate-y-1/2">"</span>
+                        <h2 class="text-3xl md:text-4xl font-black text-zinc-800 italic leading-snug relative z-10">
+                        "A Mareme financia ações. <br class="hidden md:block"/>
+                        <span class="text-emerald-700">A ONG executa transformação."</span>
+                        </h2>
+                        <span class="absolute bottom-0 right-0 text-6xl text-emerald-200 opacity-50 transform translate-x-1/2 translate-y-1/2">"</span>
+                    </div>
+
+                    <div>
+                        <a href="https://lojamareme.com.br" target="_blank" class="bg-emerald-600 text-white px-10 py-5 rounded-full font-bold text-lg hover:shadow-2xl hover:bg-emerald-900 hover:scale-105 transition-all shadow-lg active:scale-95 group flex items-center justify-center mx-auto gap-3 w-fit">
+                        <span>👉</span>
+                        <span>Conheça a Loja Mareme</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                        </svg>
+                        </a>
+                        <p class="text-sm text-zinc-400 mt-4">Você será redirecionado para o site oficial da Mareme.</p>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="mb-20 pt-16 border-t border-zinc-200">
+                  <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-zinc-900">Produtos que Transformam</h2>
+                    <p class="text-zinc-500 mt-2">Confira alguns itens da coleção que ajudam a financiar nossos projetos.</p>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="shop-products-grid"></div>
+                </div>
+
+            </div>
+        </div>
+        <div id="page-contact" class="page-section hidden bg-white mb-24">
+            <!-- Hero Section -->
+            <div class="relative h-[500px] w-full overflow-hidden mb-16">
+                <div class="absolute inset-0">
+                    <img 
+                        src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&q=80&w=1920" 
+                        alt="Equipe reunida" 
+                        class="w-full h-full object-cover"
+                    />
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
+                </div>
+                
+                <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+                    <div class="max-w-3xl pt-20">
+                        <h1 class="text-4xl md:text-6xl font-black text-white leading-tight font-montserrat drop-shadow-lg">
+                            Queremos ouvir você<br />
+                            <span class="bg-emerald-600 px-4 py-1 inline-block mt-2 transform -rotate-1 shadow-lg">e construir juntos</span><br />
+                            novas soluções!
+                        </h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 space-y-24">
+                
+                <!-- Section 1: Canal exclusivo para doadores (Image Left) -->
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-full md:w-1/2">
+                        <img 
+                            src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=800" 
+                            alt="Canal doador" 
+                            class="w-full h-64 md:h-80 object-cover rounded-[2rem] shadow-xl"
+                        />
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-6 text-zinc-900 font-montserrat">Canal exclusivo para doadores</h2>
+                        <p class="text-lg text-zinc-600 leading-relaxed font-medium">
+                            Se você já contribui com a nossa causa e precisa atualizar seus dados ou esclarecer qualquer dúvida sobre sua doação, fale diretamente com nossa equipe de atendimento. Estamos disponíveis em horário comercial pelo WhatsApp (82) 99999-9999 ou pelo e-mail: <a href="mailto:doador@ongevaristo.org" class="text-emerald-600 font-bold hover:underline">doador@ongevaristo.org →</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 2: Mobilização e voluntariado (Image Right) -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                    <div class="w-full md:w-1/2">
+                        <img 
+                            src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&q=80&w=800" 
+                            alt="Voluntariado" 
+                            class="w-full h-64 md:h-80 object-cover rounded-[2rem] shadow-xl"
+                        />
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-6 text-zinc-900 font-montserrat">Mobilização e voluntariado</h2>
+                        <p class="text-lg text-zinc-600 leading-relaxed font-medium">
+                            Quer fazer parte das nossas ações? Você pode se voluntariar, apoiar campanhas ou levar nossas palestras para sua escola ou comunidade. Acesse a plataforma Conexão Verde ou envie um e-mail para <a href="mailto:voluntariado@ongevaristo.org" class="text-emerald-600 font-bold hover:underline">voluntariado@ongevaristo.org →</a> e saiba como participar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 3: Informações gerais (Image Left) -->
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="w-full md:w-1/2">
+                        <img 
+                            src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800" 
+                            alt="Informações gerais" 
+                            class="w-full h-64 md:h-80 object-cover rounded-[2rem] shadow-xl"
+                        />
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-6 text-zinc-900 font-montserrat">Informações gerais</h2>
+                        <p class="text-lg text-zinc-600 leading-relaxed font-medium">
+                            Reunimos as principais dúvidas em uma página exclusiva para facilitar seu acesso às informações. Caso não encontre o que procura, entre em contato pelo e-mail: <a href="mailto:contato@ongevaristo.org" class="text-emerald-600 font-bold hover:underline">contato@ongevaristo.org →</a>. Nossa equipe terá prazer em ajudar.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 4: Como registrar uma denúncia ambiental? (Image Right) -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                    <div class="w-full md:w-1/2">
+                        <img 
+                            src="https://images.unsplash.com/photo-1611273426761-53c8577a3c18?auto=format&fit=crop&q=80&w=800" 
+                            alt="Denúncia ambiental" 
+                            class="w-full h-64 md:h-80 object-cover rounded-[2rem] shadow-xl"
+                        />
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h2 class="text-3xl font-bold mb-6 text-zinc-900 font-montserrat">Como registrar uma denúncia ambiental?</h2>
+                        <p class="text-lg text-zinc-600 leading-relaxed font-medium">
+                            Presenciou alguma agressão ao meio ambiente? Embora não atuemos como órgão fiscalizador, orientamos você sobre como proceder nesses casos. Situações como maus-tratos a animais, desmatamento, queimadas ou descarte irregular de resíduos devem ser encaminhadas às autoridades responsáveis. <a href="#" class="text-emerald-600 font-bold hover:underline">Consulte nosso guia e saiba como agir corretamente.</a>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Form Section (Moved to bottom) -->
+                <div class="pt-12 border-t border-zinc-200">
+                    <div class="max-w-4xl mx-auto text-center mb-12">
+                        <h2 class="text-3xl font-bold mb-4 text-zinc-900 font-montserrat">Ainda tem dúvidas?</h2>
+                        <p class="text-zinc-600">Envie uma mensagem direta para nossa equipe.</p>
+                    </div>
+
+                    <div class="bg-zinc-50 p-10 md:p-14 rounded-[3rem] border border-zinc-100 max-w-3xl mx-auto shadow-lg">
+                        <form onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso!');" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-bold text-zinc-700 mb-2 uppercase tracking-wide">Nome Completo</label>
+                                <input 
+                                    required 
+                                    type="text" 
+                                    class="w-full bg-white border border-zinc-200 rounded-2xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+                                    placeholder="Seu nome"
+                                />
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-bold text-zinc-700 mb-2 uppercase tracking-wide">E-mail</label>
+                                    <input 
+                                        required 
+                                        type="email" 
+                                        class="w-full bg-white border border-zinc-200 rounded-2xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+                                        placeholder="email@exemplo.com"
+                                    />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-zinc-700 mb-2 uppercase tracking-wide">Assunto</label>
+                                    <select class="w-full bg-white border border-zinc-200 rounded-2xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none transition-all text-zinc-600">
+                                        <option>Dúvidas Gerais</option>
+                                        <option>Quero ser Voluntário</option>
+                                        <option>Parcerias</option>
+                                        <option>Imprensa</option>
+                                        <option>Outros</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-bold text-zinc-700 mb-2 uppercase tracking-wide">Mensagem</label>
+                                <textarea 
+                                    required 
+                                    rows="4" 
+                                    class="w-full bg-white border border-zinc-200 rounded-2xl p-4 focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+                                    placeholder="Como podemos ajudar?"
+                                ></textarea>
+                            </div>
+                            <button 
+                                type="submit" 
+                                class="bg-emerald-600 text-white w-full py-5 rounded-full font-bold text-lg hover:shadow-xl transition-all active:scale-95"
+                            >
+                                ENVIAR MENSAGEM
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Add other placeholders as needed -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-900 text-zinc-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-4">Evaristo em Defesa da Natureza</h3>
+                    <p class="text-sm leading-relaxed mb-6">
+                        Dedicados à proteção integral do ecossistema da Praia do Gunga, Lagoa do Roteiro e Barra de São Miguel.
+                    </p>
+                    <div class="flex space-x-5">
+                        <!-- Social Icons -->
+                        <a href="#" class="text-zinc-400 hover:text-white transition-colors">Instagram</a>
+                        <a href="#" class="text-zinc-400 hover:text-white transition-colors">Facebook</a>
+                        <a href="#" class="text-zinc-400 hover:text-white transition-colors">WhatsApp</a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm" id="footer-links">
+                        <!-- Injected by JS -->
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Região de Atuação</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Praia do Gunga, Alagoas</li>
+                        <li>Lagoa do Roteiro, Alagoas</li>
+                        <li>Barra de São Miguel, Alagoas</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-zinc-800 text-center text-xs text-zinc-500 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p>© 2026 Evaristo em Defesa da Natureza. Todos os direitos reservados.</p>
+                <div class="flex gap-4">
+                    <button class="hover:text-emerald-400 transition-colors">Política de Privacidade</button>
+                    <button class="hover:text-emerald-400 transition-colors">Termos de Uso</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Buttons -->
+    <div id="floating-buttons" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4 transition-opacity duration-300">
+        <button id="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-zinc-900 text-white p-3 rounded-full shadow-lg hover:bg-black transition-all duration-300 transform translate-y-10 opacity-0 pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+            </svg>
+        </button>
+        <a href="https://wa.me/" target="_blank" class="bg-[#25D366] text-white p-3 rounded-full shadow-lg hover:bg-[#20bd5a] transition-colors duration-300 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-8.683-2.031-.967-.272-.297-.471-.446-.646-.446-.175 0-.372.003-.568.003-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Cookie Consent -->
+    <div id="cookie-consent" class="fixed bottom-0 left-0 right-0 z-[60] p-4 hidden">
+        <div class="max-w-7xl mx-auto bg-white/95 backdrop-blur shadow-2xl border border-zinc-200 rounded-2xl p-6 flex flex-col md:flex-row items-center justify-between gap-4 ring-1 ring-black/5">
+            <div class="text-sm text-zinc-600 leading-relaxed">
+                <span class="text-xl mr-2 align-middle">🍪</span>
+                Utilizamos cookies para personalizar sua experiência.
+            </div>
+            <button onclick="acceptCookies()" class="bg-emerald-600 text-white px-8 py-3 rounded-full font-bold hover:shadow-lg transition-all active:scale-95 whitespace-nowrap w-full md:w-auto">
+                Aceitar e Fechar
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

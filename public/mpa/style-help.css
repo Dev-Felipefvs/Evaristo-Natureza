@@ -1,0 +1,235 @@
+/* Help Hero */
+.help-hero {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(0,0,0,0.8), transparent);
+}
+
+.help-hero .hero-content {
+  position: relative;
+  z-index: 10;
+  color: var(--color-white);
+  padding-top: 5rem;
+}
+
+.help-hero h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  max-width: 800px;
+}
+
+@media (min-width: 768px) {
+  .help-hero h1 {
+    font-size: 3.75rem;
+  }
+}
+
+.help-hero .highlight {
+  background-color: var(--color-primary-light);
+  padding: 0.25rem 1rem;
+  display: inline-block;
+  transform: rotate(-1deg);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  margin-top: 0.5rem;
+}
+
+/* Ways to Help */
+.ways-to-help {
+  padding: 6rem 1rem;
+}
+
+.ways-to-help .intro {
+  text-align: center;
+  margin-bottom: 5rem;
+  margin-top: -30px;
+}
+
+.ways-to-help .intro h2 {
+  font-size: 2.25rem;
+  margin-bottom: 1rem;
+}
+
+.ways-to-help .intro p {
+  font-size: 1.25rem;
+  color: var(--color-text-body);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.help-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .help-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .help-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.help-card {
+  background-color: var(--color-white);
+  border-radius: 2.5rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--color-zinc-100);
+}
+
+.help-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.help-card.volunteer {
+  border-color: #d1fae5; /* emerald-100 */
+  box-shadow: 0 20px 25px -5px rgba(6, 95, 70, 0.05);
+}
+
+.help-card.shop {
+  border-color: #e0f2fe; /* sky-100 */
+}
+
+.help-card.other {
+  border-color: #ffedd5; /* orange-100 */
+}
+
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background-color: #d1fae5; /* emerald-100 */
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 1rem;
+  border-bottom-left-radius: 1rem;
+}
+
+.help-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.help-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.help-card p {
+  font-size: 0.875rem;
+  color: var(--color-text-body);
+  margin-bottom: 2rem;
+  flex-grow: 1;
+  line-height: 1.6;
+}
+
+.btn-action {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.btn-action:hover {
+  transform: scale(1.05);
+}
+
+.help-card.donation .btn-action,
+.help-card.volunteer .btn-action {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.help-card.shop .btn-action {
+  background-color: var(--color-secondary-light);
+  color: var(--color-white);
+}
+
+.help-card.partners .btn-action {
+  background-color: var(--color-zinc-900);
+  color: var(--color-white);
+}
+
+.help-card.other .btn-action {
+  background-color: #ea580c; /* orange-600 */
+  color: var(--color-white);
+}
+
+/* Transparency Banner */
+.transparency-banner {
+  margin-top: 6rem;
+  margin-bottom: 6rem;
+}
+
+.banner-content {
+  background-color: var(--color-accent);
+  border-radius: 3rem;
+  padding: 3rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .banner-content {
+    padding: 5rem;
+  }
+}
+
+.banner-content h2 {
+  font-size: 2rem;
+  color: #78350f; /* amber-900 */
+  margin-bottom: 1.5rem;
+}
+
+.banner-content p {
+  color: #92400e; /* amber-800 */
+  max-width: 700px;
+  margin: 0 auto 1.5rem;
+  font-size: 1.125rem;
+}
+
+.banner-content .status {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(146, 64, 14, 0.8);
+}

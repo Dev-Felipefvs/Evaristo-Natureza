@@ -145,58 +145,102 @@ const Shop: React.FC = () => {
               </h3>
            </div>
            
-           <div className="relative w-full overflow-hidden py-4 group space-y-8">
-              <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-zinc-50 to-transparent z-10"></div>
-              <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-zinc-50 to-transparent z-10"></div>
+           <div className="relative w-full overflow-hidden py-4 group space-y-3 md:space-y-8">
+              <div className="absolute left-0 top-0 bottom-0 w-10 md:w-20 bg-gradient-to-r from-zinc-50 to-transparent z-10"></div>
+              <div className="absolute right-0 top-0 bottom-0 w-10 md:w-20 bg-gradient-to-l from-zinc-50 to-transparent z-10"></div>
 
               {/* Fileira 1 */}
-              <div className="flex gap-6 animate-scroll-left w-max">
+              <div className="flex gap-3 md:gap-6 animate-scroll-left w-max">
                  {[
                   'Mareme apoia quem vive do mar.',
-                  'Ao comprar na Mareme, você contribui diretamente para ações de limpeza da Laguna e da Praia do Gunga.',
-                  'Parte do lucro é destinada a projetos ambientais que protegem a vida marinha.',
+                  'Ao comprar na Mareme, você contribui diretamente para ações de limpeza.',
+                  'Parte do lucro é destinada a projetos ambientais.',
                   'Transparência nas iniciativas realizadas',
-                  'Você não compra apenas uma peça premium — você impulsiona impacto real.',
-                  // Duplicado para loop infinito
+                  // Duplicado
                   'Mareme apoia quem vive do mar.',
-                  'Ao comprar na Mareme, você contribui diretamente para ações de limpeza da Laguna e da Praia do Gunga.',
-                  'Parte do lucro é destinada a projetos ambientais que protegem a vida marinha.',
-                  'Transparência nas iniciativas realizadas',
-                  'Você não compra apenas uma peça premium — você impulsiona impacto real.'
+                  'Ao comprar na Mareme, você contribui diretamente para ações de limpeza.',
+                  'Parte do lucro é destinada a projetos ambientais.',
+                  'Transparência nas iniciativas realizadas'
                 ].map((item, idx) => (
-                   <div key={`row1-${idx}`} className="bg-white border border-emerald-100 rounded-2xl p-6 shadow-sm min-w-[320px] flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center flex-shrink-0">
-                        <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <div key={`row1-${idx}`} className="bg-white border border-emerald-100 rounded-xl p-3 md:p-6 shadow-sm min-w-[200px] md:min-w-[320px] flex items-center gap-2 md:gap-4">
+                      <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-emerald-50 flex items-center justify-center flex-shrink-0">
+                        <svg className="w-4 h-4 md:w-6 md:h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                       </div>
-                      <span className="text-zinc-700 font-medium text-lg">{item}</span>
+                      <span className="text-zinc-700 font-medium text-xs md:text-lg">{item}</span>
                    </div>
                 ))}
               </div>
 
               {/* Fileira 2 */}
-              <div className="flex gap-6 animate-scroll-right w-max">
+              <div className="flex gap-3 md:gap-6 animate-scroll-right w-max">
                  {[
+                  'Você impulsiona impacto real.',
                   'Parte das vendas é revertida para ações ambientais',
                   'Impacto local e direto',
-                  'Sua compra ajuda a manter ativa a ONG Evaristo em Defesa da Natureza.',
-                  'O mar inspira nossa marca. Sua compra ajuda a protegê-lo.',
-                  'Luxo com responsabilidade.',
-                  // Duplicado para loop infinito
+                  'Sua compra ajuda a manter ativa a ONG.',
+                  // Duplicado
+                  'Você impulsiona impacto real.',
                   'Parte das vendas é revertida para ações ambientais',
                   'Impacto local e direto',
-                  'Sua compra ajuda a manter ativa a ONG Evaristo em Defesa da Natureza.',
-                  'O mar inspira nossa marca. Sua compra ajuda a protegê-lo.',
-                  'Luxo com responsabilidade.'
+                  'Sua compra ajuda a manter ativa a ONG.'
                 ].map((item, idx) => (
-                   <div key={`row2-${idx}`} className="bg-white border border-emerald-100 rounded-2xl p-6 shadow-sm min-w-[320px] flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center flex-shrink-0">
-                        <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                   <div key={`row2-${idx}`} className="bg-white border border-emerald-100 rounded-xl p-3 md:p-6 shadow-sm min-w-[200px] md:min-w-[320px] flex items-center gap-2 md:gap-4">
+                      <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-emerald-50 flex items-center justify-center flex-shrink-0">
+                        <svg className="w-4 h-4 md:w-6 md:h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
                       </div>
-                      <span className="text-zinc-700 font-medium text-lg">{item}</span>
+                      <span className="text-zinc-700 font-medium text-xs md:text-lg">{item}</span>
+                   </div>
+                ))}
+              </div>
+
+              {/* Fileira 3 */}
+              <div className="flex gap-3 md:gap-6 animate-scroll-left w-max">
+                 {[
+                  'O mar inspira nossa marca.',
+                  'Luxo com responsabilidade.',
+                  'Embalagens zero plástico.',
+                  'Moda que preserva a natureza.',
+                  // Duplicado
+                  'O mar inspira nossa marca.',
+                  'Luxo com responsabilidade.',
+                  'Embalagens zero plástico.',
+                  'Moda que preserva a natureza.'
+                ].map((item, idx) => (
+                   <div key={`row3-${idx}`} className="bg-white border border-emerald-100 rounded-xl p-3 md:p-6 shadow-sm min-w-[200px] md:min-w-[320px] flex items-center gap-2 md:gap-4">
+                      <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-emerald-50 flex items-center justify-center flex-shrink-0">
+                        <svg className="w-4 h-4 md:w-6 md:h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
+                      <span className="text-zinc-700 font-medium text-xs md:text-lg">{item}</span>
+                   </div>
+                ))}
+              </div>
+
+              {/* Fileira 4 */}
+              <div className="flex gap-3 md:gap-6 animate-scroll-right w-max">
+                 {[
+                  'Apoio à comunidade local.',
+                  'Produtos feitos com amor.',
+                  'Sustentabilidade em cada detalhe.',
+                  'Juntos somos mais fortes.',
+                  // Duplicado
+                  'Apoio à comunidade local.',
+                  'Produtos feitos com amor.',
+                  'Sustentabilidade em cada detalhe.',
+                  'Juntos somos mais fortes.'
+                ].map((item, idx) => (
+                   <div key={`row4-${idx}`} className="bg-white border border-emerald-100 rounded-xl p-3 md:p-6 shadow-sm min-w-[200px] md:min-w-[320px] flex items-center gap-2 md:gap-4">
+                      <div className="w-8 h-8 md:w-12 md:h-12 rounded-full bg-emerald-50 flex items-center justify-center flex-shrink-0">
+                        <svg className="w-4 h-4 md:w-6 md:h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
+                      <span className="text-zinc-700 font-medium text-xs md:text-lg">{item}</span>
                    </div>
                 ))}
               </div>
@@ -211,10 +255,10 @@ const Shop: React.FC = () => {
                100% { transform: translateX(0); }
              }
              .animate-scroll-left {
-               animation: scroll-left 50s linear infinite;
+               animation: scroll-left 80s linear infinite;
              }
              .animate-scroll-right {
-               animation: scroll-right 50s linear infinite;
+               animation: scroll-right 80s linear infinite;
              }
            `}</style>
         </div>

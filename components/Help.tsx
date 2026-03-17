@@ -93,16 +93,28 @@ const Help: React.FC<HelpProps> = ({ onNavigate }) => {
               SEJA UM PARCEIRO
             </button>
           </div>
+
+          {/* Other Donations */}
+          <div className="bg-white border-2 border-orange-100 p-8 rounded-[2.5rem] flex flex-col shadow-hover transition-all hover:-translate-y-2">
+            <div className="text-4xl mb-6">🎁</div>
+            <h3 className="text-2xl font-bold mb-4">Outros tipos de doações</h3>
+            <p className="text-zinc-600 mb-8 flex-grow text-sm leading-relaxed">
+              Aceitamos doações de terrenos, embarcações, espaços físicos, materiais usados, motores e outros itens que possam apoiar nossa causa.
+            </p>
+            <button className="bg-orange-600 text-white w-full py-4 rounded-full font-bold hover:scale-105 transition-all text-sm">
+              FALAR COM A EQUIPE
+            </button>
+          </div>
         </div>
 
         <div className="mt-24 bg-amber-50 rounded-[3rem] p-12 md:p-20 text-center">
           <h2 className="text-3xl font-bold mb-6 text-amber-900">Transparência é Nosso Compromisso</h2>
-          <p className="text-amber-800 max-w-2xl mx-auto mb-10">
-            Todas as doações e ações são reportadas semestralmente em nosso Relatório de Impacto. Sua confiança é o que nos mantém avançando.
+          <p className="text-amber-800 max-w-2xl mx-auto mb-6">
+            Acreditamos que a confiança é a base de qualquer transformação. Estamos finalizando a estruturação dos nossos primeiros relatórios de impacto, que em breve estarão disponíveis aqui para consulta pública.
           </p>
-          <a href="#" className="text-amber-900 font-bold border-b-2 border-amber-900 pb-1 hover:text-amber-600 hover:border-amber-600 transition-all">
-            Ver Relatório de Impacto 2024
-          </a>
+          <p className="text-amber-800/80 text-sm font-medium uppercase tracking-wider">
+            EM BREVE: RELATÓRIOS DETALHADOS DE AÇÕES E RECURSOS
+          </p>
         </div>
       </div>
       <SectionLinks onNavigate={onNavigate} currentPage={Page.HELP} />

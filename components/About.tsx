@@ -267,45 +267,22 @@ const About: React.FC<AboutProps> = ({ onNavigate }) => {
         <div className="py-24 bg-zinc-50 border-t border-zinc-200 overflow-hidden">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-16">
                 <span className="text-emerald-600 font-bold tracking-widest uppercase text-sm mb-2 block">Apoio</span>
-                <h2 className="text-3xl md:text-4xl font-black text-zinc-900 font-montserrat">
+                <h2 className="text-3xl md:text-4xl font-black text-zinc-900 font-montserrat mb-6">
                     Nossos Parceiros
                 </h2>
-                <p className="text-zinc-500 mt-4 max-w-2xl mx-auto">
-                    Instituições e empresas que acreditam e apoiam nossa causa.
-                </p>
-            </div>
-
-            {/* Infinite Scroll Slider */}
-            <div className="relative w-full overflow-hidden group">
-                {/* Gradient Masks */}
-                <div className="absolute left-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-r from-zinc-50 to-transparent z-10"></div>
-                <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-zinc-50 to-transparent z-10"></div>
-
-                <div className="flex w-max animate-scroll gap-12 md:gap-24 items-center">
-                    {/* Original Set */}
-                    {[1, 2, 3, 4, 5, 6].map((i) => (
-                        <div key={`p-${i}`} className="flex-shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 cursor-pointer">
-                            <img src={`https://placehold.co/200x80/e5e7eb/1f2937?text=Parceiro+${i}`} alt={`Parceiro ${i}`} className="h-12 md:h-16 w-auto object-contain mix-blend-multiply" />
-                        </div>
-                    ))}
-                    {/* Duplicate Set for Loop */}
-                    {[1, 2, 3, 4, 5, 6].map((i) => (
-                        <div key={`p-dup-${i}`} className="flex-shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 cursor-pointer">
-                            <img src={`https://placehold.co/200x80/e5e7eb/1f2937?text=Parceiro+${i}`} alt={`Parceiro ${i}`} className="h-12 md:h-16 w-auto object-contain mix-blend-multiply" />
-                        </div>
-                    ))}
-                     {/* Triplicate Set for Loop smoothness on wide screens */}
-                    {[1, 2, 3, 4, 5, 6].map((i) => (
-                        <div key={`p-trip-${i}`} className="flex-shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 cursor-pointer">
-                            <img src={`https://placehold.co/200x80/e5e7eb/1f2937?text=Parceiro+${i}`} alt={`Parceiro ${i}`} className="h-12 md:h-16 w-auto object-contain mix-blend-multiply" />
-                        </div>
-                    ))}
-                     {/* Quadruplicate Set for Loop smoothness on ultra wide screens */}
-                     {[1, 2, 3, 4, 5, 6].map((i) => (
-                        <div key={`p-quad-${i}`} className="flex-shrink-0 grayscale hover:grayscale-0 transition-all duration-300 opacity-60 hover:opacity-100 cursor-pointer">
-                            <img src={`https://placehold.co/200x80/e5e7eb/1f2937?text=Parceiro+${i}`} alt={`Parceiro ${i}`} className="h-12 md:h-16 w-auto object-contain mix-blend-multiply" />
-                        </div>
-                    ))}
+                
+                <div className="bg-white rounded-[2rem] p-12 shadow-xl border border-zinc-100 max-w-4xl mx-auto">
+                    <div className="text-6xl mb-6">🤝</div>
+                    <h3 className="text-2xl font-bold text-zinc-800 mb-4">Seja nosso primeiro parceiro!</h3>
+                    <p className="text-zinc-600 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+                        Sua empresa pode ser pioneira nessa jornada de transformação. Junte-se a nós e conecte sua marca a um propósito real de preservação ambiental e impacto social.
+                    </p>
+                    <button 
+                        onClick={() => onNavigate(Page.CONTACT)}
+                        className="bg-emerald-600 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-emerald-700 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
+                    >
+                        QUERO SER PARCEIRO
+                    </button>
                 </div>
             </div>
         </div>

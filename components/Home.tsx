@@ -700,7 +700,7 @@ const Home: React.FC<HomeProps> = ({ onNavigate, setHeaderTransparent }) => {
       </section>
 
       {/* Donation Campaign Section (New based on image) */}
-      <section className="py-24 bg-white reveal" data-header-style="white">
+      <section className="py-20 md:py-24 bg-white reveal" data-header-style="white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold text-zinc-900 mb-4">Doe e ajude a proteger o paraíso</h2>
